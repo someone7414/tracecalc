@@ -6,7 +6,7 @@
   <title>PCB Trace Width Calculator (IPC-2221) | TraceCalc</title>
   <meta name="description" content="Free PCB trace width calculator based on IPC-2221. Get the required trace width for a given current, or the maximum current for a given width, for inner and outer layers. Also shows resistance, voltage drop and power loss.">
   <meta name="theme-color" content="#b8621b">
-  <!-- After deploying, set this to your real URL, e.g. https://YOUR-USERNAME.github.io/tracecalc/ -->
+  <!-- Update this if you move to a custom domain -->
   <link rel="canonical" href="https://someone7414.github.io/tracecalc/">
   <meta property="og:title" content="PCB Trace Width Calculator (IPC-2221) | TraceCalc">
   <meta property="og:description" content="Trace width, max current, resistance, voltage drop and power loss for inner and outer PCB layers.">
@@ -145,6 +145,16 @@
       </div>
     </section>
 
+    <!-- Affiliate box: links are set in CONFIG at the top of app.js. Hidden while none are filled in. -->
+    <section class="card order hidden" id="orderBox" aria-labelledby="orderTitle">
+      <div>
+        <h2 id="orderTitle" data-i18n="orderTitle">Ready to fab your board?</h2>
+        <p class="order-sub" data-i18n="orderSub">Get quotes from these PCB manufacturers.</p>
+      </div>
+      <div class="order-links" id="orderLinks"></div>
+      <p class="disclosure" data-i18n="disclosure">Affiliate links: TraceCalc may earn a commission at no extra cost to you. It keeps the site free.</p>
+    </section>
+
     <section class="card explain" id="explain" data-i18n-html="explainHtml"></section>
 
     <!-- Ad slot: hidden until you enable ads -->
@@ -154,8 +164,10 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span data-i18n-html="footer"></span>
-      <!-- Replace YOUR-USERNAME with your GitHub username -->
-      <a href="https://github.com/YOUR-USERNAME" rel="author">GitHub</a>
+      <span class="footer-links">
+        <a id="coffeeBtn" class="coffee hidden" href="#" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> <span data-i18n="coffee">Buy me a coffee</span></a>
+        <a href="https://github.com/someone7414" rel="author">GitHub</a>
+      </span>
     </div>
   </footer>
 
