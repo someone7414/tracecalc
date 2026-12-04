@@ -4,25 +4,27 @@ A free PCB trace width calculator (IPC-2221) in plain HTML/CSS/JS. It has no bui
 
 Live at https://someone7414.github.io/tracecalc/
 
-## Setting up affiliate links and Buy Me a Coffee
+## Affiliate links
 
 Open `app.js` and fill in the `CONFIG` block at the top:
 
 ```js
-buyMeACoffee: 'your-bmc-username',
 affiliates: [
-  { name: 'JLCPCB', ..., url: 'https://your-jlcpcb-referral-link' },
   { name: 'PCBWay', ..., url: 'https://your-pcbway-referral-link' }
 ]
 ```
 
-Anything left empty stays hidden. You can add more entries (e.g. Digi-Key, Mouser) in the same format.
+Entries with an empty url stay hidden. You can add more entries (e.g. Digi-Key, Mouser) in the same format.
+
+## Buy Me a Coffee
+
+The official widget script sits in the footer of `index.html` (slug `oscarkuo`). Edit its `data-` attributes there to change the button.
 
 ## Files
 
-- `index.html`: page structure, SEO tags, ad slots (hidden)
+- `index.html`: page structure, SEO tags, ad slots (hidden), Buy Me a Coffee widget
 - `style.css`: light and dark theme (copper accent in `--accent`)
-- `app.js`: settings (`CONFIG`), math, EN/繁中 text (`I18N`), shareable URL state
+- `app.js`: affiliate links (`CONFIG`), math, EN/繁中 text (`I18N`), shareable URL state
 
 ## Turning on ads later
 

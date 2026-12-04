@@ -5,14 +5,11 @@
   'use strict';
 
   // ======================================================================
-  // CONFIG: fill these in. Anything left empty stays hidden on the site.
+  // CONFIG: affiliate links. Entries with an empty url stay hidden.
   // ======================================================================
   const CONFIG = {
-    // Your Buy Me a Coffee username (the part after buymeacoffee.com/)
-    buyMeACoffee: '',
     // Paste your affiliate/referral links into `url`. Empty url = not shown.
     affiliates: [
-      { name: 'JLCPCB', note: { en: 'Low-cost prototypes', zh: '低價打樣' }, url: '' },
       { name: 'PCBWay', note: { en: 'Prototypes & assembly', zh: '打樣與組裝' }, url: '' }
     ]
   };
@@ -83,7 +80,6 @@
       share: 'Copy shareable link', reset: 'Reset', copied: 'Link copied ✓', copyFail: 'Copy failed. Use the address bar link.',
       orderTitle: 'Ready to fab your board?', orderSub: 'Get quotes from these PCB manufacturers.',
       disclosure: 'Affiliate links: TraceCalc may earn a commission at no extra cost to you. It keeps the site free.',
-      coffee: 'Buy me a coffee',
       langBtn: '中文', themeSystem: 'Auto', themeLight: 'Light', themeDark: 'Dark',
       wInvalid: 'Enter positive values for all inputs.',
       wCurrent: 'IPC-2221 charts only go up to 35 A. Results above that are extrapolated.',
@@ -135,7 +131,6 @@
       share: '複製分享連結', reset: '重設', copied: '已複製連結 ✓', copyFail: '複製失敗，請直接使用網址列的連結。',
       orderTitle: '準備好打板了嗎？', orderSub: '向這些 PCB 廠商取得報價。',
       disclosure: '聯盟行銷連結：透過連結下單，TraceCalc 可能獲得佣金，你不需額外付費。這讓本站得以維持免費。',
-      coffee: '請我喝杯咖啡',
       langBtn: 'EN', themeSystem: '自動', themeLight: '淺色', themeDark: '深色',
       wInvalid: '請在所有欄位輸入正數。',
       wCurrent: 'IPC-2221 圖表只涵蓋到 35 A，超過此值的結果為外插估算。',
@@ -272,11 +267,6 @@
       box.appendChild(el);
     });
     $('orderBox').classList.toggle('hidden', links.length === 0);
-
-    const bmc = CONFIG.buyMeACoffee.trim();
-    const coffee = $('coffeeBtn');
-    coffee.classList.toggle('hidden', !bmc);
-    if (bmc) coffee.href = 'https://www.buymeacoffee.com/' + encodeURIComponent(bmc);
   }
 
   function setSeg(segId, value) {
