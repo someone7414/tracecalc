@@ -193,6 +193,8 @@ input[type=number]::-webkit-inner-spin-button { opacity: .4; }
 .order-link span { font-size: 13px; color: var(--muted); }
 .disclosure { margin: 0; font-size: 12px; color: var(--muted); }
 
-/* Footer: Buy Me a Coffee widget */
+/* Footer links */
 .footer-links { display: inline-flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.bmc-wrap { display: inline-flex; align-items: center; }
+
+/* Leave room at the bottom so the floating Buy Me a Coffee bubble never covers the footer */
+.site-footer { padding-bottom: 100px; }

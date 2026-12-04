@@ -18,11 +18,11 @@ Entries with an empty url stay hidden. You can add more entries (e.g. Digi-Key, 
 
 ## Buy Me a Coffee
 
-The official widget script sits in the footer of `index.html` (slug `oscarkuo`). Edit its `data-` attributes there to change the button.
+The floating widget script is at the end of `index.html`, just before `</body>` (id `oscarkuo`). It stays fixed in the bottom-right corner. Edit its `data-` attributes to change the color, position or margins.
 
 ## Files
 
-- `index.html`: page structure, SEO tags, ad slots (hidden), Buy Me a Coffee widget
+- `index.html`: page structure, SEO tags, ad slots (hidden), Buy Me a Coffee floating widget
 - `style.css`: light and dark theme (copper accent in `--accent`)
 - `app.js`: affiliate links (`CONFIG`), math, EN/繁中 text (`I18N`), shareable URL state
 
