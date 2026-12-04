@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB Trace Width Calculator (IPC-2221) | TraceCalc</title>
+  <meta name="description" content="Free PCB trace width calculator based on IPC-2221. Get the required trace width for a given current, or the maximum current for a given width, for inner and outer layers. Also shows resistance, voltage drop and power loss.">
+  <meta name="theme-color" content="#b8621b">
+  <!-- After deploying, set this to your real URL, e.g. https://YOUR-USERNAME.github.io/tracecalc/ -->
+  <link rel="canonical" href="https://YOUR-USERNAME.github.io/tracecalc/">
+  <meta property="og:title" content="PCB Trace Width Calculator (IPC-2221) | TraceCalc">
+  <meta property="og:description" content="Trace width, max current, resistance, voltage drop and power loss for inner and outer PCB layers.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try { var t = localStorage.getItem('tc-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TraceCalc PCB Trace Width Calculator",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Oscar Kuo" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="./" aria-label="TraceCalc home">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6l3-6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="18" r="2.2" fill="currentColor"/><circle cx="21" cy="12" r="2.2" fill="currentColor"/></svg>
+        <span>TraceCalc</span>
+      </a>
+      <nav class="tools-nav" aria-label="Tools">
+        <a href="./" class="active" data-i18n="navTrace">Trace width</a>
+        <!-- Add future tools here, e.g. <a href="impedance.html">Impedance</a> -->
+      </nav>
+      <div class="header-actions">
+        <button id="langBtn" class="icon-btn" type="button" aria-label="Switch language">中文</button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1 data-i18n="h1">PCB Trace Width Calculator</h1>
+      <p class="lede" data-i18n="lede">Based on IPC-2221. Get the trace width you need for a given current, or the maximum current a trace can carry, for outer and inner layers.</p>
+    </section>
+
+    <!-- Ad slot: hidden until you enable ads (remove the "hidden" class) -->
+    <div class="ad-slot hidden" id="ad-top" aria-hidden="true"></div>
+
+    <section class="card calc" aria-labelledby="inputsTitle">
+      <div class="calc-top">
+        <div class="seg" role="radiogroup" aria-label="Mode" id="modeSeg">
+          <button type="button" role="radio" data-value="width" data-i18n="modeWidth">Current → Width</button>
+          <button type="button" role="radio" data-value="current" data-i18n="modeCurrent">Width → Max current</button>
+        </div>
+        <div class="seg seg-small" role="radiogroup" aria-label="Units" id="unitSeg">
+          <button type="button" role="radio" data-value="metric" data-i18n="metric">Metric</button>
+          <button type="button" role="radio" data-value="imperial" data-i18n="imperial">Imperial</button>
+        </div>
+      </div>
+
+      <h2 id="inputsTitle" class="visually-hidden" data-i18n="inputs">Inputs</h2>
+      <div class="inputs">
+        <label class="field" id="fieldCurrent">
+          <span class="field-label" data-i18n="current">Current</span>
+          <span class="input-unit"><input id="current" type="number" inputmode="decimal" min="0" step="any"><span class="unit">A</span></span>
+        </label>
+        <label class="field hidden" id="fieldWidth">
+          <span class="field-label" data-i18n="width">Trace width</span>
+          <span class="input-unit"><input id="width" type="number" inputmode="decimal" min="0" step="any"><span class="unit" id="widthUnit">mm</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="copper">Copper thickness</span>
+          <select id="copper">
+            <option value="0.5">0.5 oz</option>
+            <option value="1">1 oz</option>
+            <option value="2">2 oz</option>
+            <option value="3">3 oz</option>
+            <option value="custom" data-i18n="custom">Custom…</option>
+          </select>
+        </label>
+        <label class="field hidden" id="fieldCustomCu">
+          <span class="field-label" data-i18n="customThickness">Custom thickness</span>
+          <span class="input-unit"><input id="customCu" type="number" inputmode="decimal" min="0" step="any"><span class="unit" id="cuUnit">µm</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="rise">Temperature rise</span>
+          <span class="input-unit"><input id="rise" type="number" inputmode="decimal" min="0" step="any"><span class="unit">°C</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="ambient">Ambient temperature</span>
+          <span class="input-unit"><input id="ambient" type="number" inputmode="decimal" step="any"><span class="unit">°C</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="length">Trace length</span>
+          <span class="input-unit"><input id="length" type="number" inputmode="decimal" min="0" step="any"><span class="unit" id="lengthUnit">mm</span></span>
+        </label>
+      </div>
+
+      <h2 class="results-title" data-i18n="results">Results</h2>
+      <div class="results">
+        <article class="result" id="resExternal">
+          <header>
+            <h3 data-i18n="external">Outer layer</h3>
+            <span class="tag" data-i18n="externalTag">k = 0.048</span>
+          </header>
+          <p class="primary"><span class="primary-label"></span><span class="primary-value">—</span></p>
+          <dl>
+            <div><dt data-i18n="resistance">Resistance</dt><dd data-k="r">—</dd></div>
+            <div><dt data-i18n="vdrop">Voltage drop</dt><dd data-k="v">—</dd></div>
+            <div><dt data-i18n="ploss">Power loss</dt><dd data-k="p">—</dd></div>
+            <div><dt data-i18n="secondary">Width (alt. unit)</dt><dd data-k="alt">—</dd></div>
+          </dl>
+        </article>
+        <article class="result" id="resInternal">
+          <header>
+            <h3 data-i18n="internal">Inner layer</h3>
+            <span class="tag" data-i18n="internalTag">k = 0.024</span>
+          </header>
+          <p class="primary"><span class="primary-label"></span><span class="primary-value">—</span></p>
+          <dl>
+            <div><dt data-i18n="resistance">Resistance</dt><dd data-k="r">—</dd></div>
+            <div><dt data-i18n="vdrop">Voltage drop</dt><dd data-k="v">—</dd></div>
+            <div><dt data-i18n="ploss">Power loss</dt><dd data-k="p">—</dd></div>
+            <div><dt data-i18n="secondary">Width (alt. unit)</dt><dd data-k="alt">—</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <ul class="warnings" id="warnings" aria-live="polite"></ul>
+
+      <div class="calc-actions">
+        <button type="button" id="shareBtn" class="btn" data-i18n="share">Copy shareable link</button>
+        <button type="button" id="resetBtn" class="btn btn-ghost" data-i18n="reset">Reset</button>
+        <span class="toast" id="toast" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card explain" id="explain" data-i18n-html="explainHtml"></section>
+
+    <!-- Ad slot: hidden until you enable ads -->
+    <div class="ad-slot hidden" id="ad-bottom" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span data-i18n-html="footer"></span>
+      <!-- Replace YOUR-USERNAME with your GitHub username -->
+      <a href="https://github.com/YOUR-USERNAME" rel="author">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
