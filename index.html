@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PCB Trace Width Calculator (IPC-2221) | TraceCalc</title>
-  <meta name="description" content="Free PCB trace width calculator based on IPC-2221. Get the required trace width for a given current, or the maximum current for a given width, for inner and outer layers. Also shows resistance, voltage drop and power loss.">
+  <title>PCB Trace Width Calculator (IPC-2152 &amp; IPC-2221) | TraceCalc</title>
+  <meta name="description" content="Free PCB trace width calculator based on IPC-2152, with IPC-2221 for comparison. Get the trace width for a given current, or the maximum current for a given width, on inner and outer layers. Also shows resistance, voltage drop and power loss.">
   <meta name="theme-color" content="#b8621b">
   <!-- Update this if you move to a custom domain -->
   <link rel="canonical" href="https://someone7414.github.io/tracecalc/">
-  <meta property="og:title" content="PCB Trace Width Calculator (IPC-2221) | TraceCalc">
+  <meta property="og:title" content="PCB Trace Width Calculator (IPC-2152 &amp; IPC-2221) | TraceCalc">
   <meta property="og:description" content="Trace width, max current, resistance, voltage drop and power loss for inner and outer PCB layers.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,7 +50,7 @@
   <main class="wrap">
     <section class="intro">
       <h1 data-i18n="h1">PCB Trace Width Calculator</h1>
-      <p class="lede" data-i18n="lede">Based on IPC-2221. Get the trace width you need for a given current, or the maximum current a trace can carry, for outer and inner layers.</p>
+      <p class="lede" data-i18n="lede">Based on IPC-2152, with the older IPC-2221 for comparison. Get the trace width you need for a given current, or the maximum current a trace can carry, for outer and inner layers.</p>
     </section>
 
     <!-- Ad slot: hidden until you enable ads (remove the "hidden" class) -->
@@ -58,6 +58,10 @@
 
     <section class="card calc" aria-labelledby="inputsTitle">
       <div class="calc-top">
+        <div class="seg seg-small" role="radiogroup" aria-label="Standard" id="stdSeg">
+          <button type="button" role="radio" data-value="2152">IPC-2152</button>
+          <button type="button" role="radio" data-value="2221">IPC-2221</button>
+        </div>
         <div class="seg" role="radiogroup" aria-label="Mode" id="modeSeg">
           <button type="button" role="radio" data-value="width" data-i18n="modeWidth">Current → Width</button>
           <button type="button" role="radio" data-value="current" data-i18n="modeCurrent">Width → Max current</button>

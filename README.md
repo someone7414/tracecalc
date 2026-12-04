@@ -1,6 +1,6 @@
 # TraceCalc
 
-A free PCB trace width calculator (IPC-2221) in plain HTML/CSS/JS. It has no build step and no dependencies.
+A free PCB trace width calculator in plain HTML/CSS/JS. It uses IPC-2152 by default (through the Brooks & Adam 2015 curve fit) and keeps IPC-2221 for comparison. It has no build step and no dependencies.
 
 Live at https://someone7414.github.io/tracecalc/
 
