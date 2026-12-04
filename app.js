@@ -273,7 +273,30 @@
     $(segId).querySelectorAll('button').forEach((b) => {
       b.setAttribute('aria-checked', String(b.dataset.value === value));
     });
+    placeThumb(segId, true);
   }
+
+  // Sliding thumb. CSS transitions start from the current on-screen position,
+  // so a quick second tap redirects the thumb mid-flight instead of jumping.
+  function placeThumb(segId, animate) {
+    const seg = $(segId);
+    let thumb = seg.querySelector('.seg-thumb');
+    if (!thumb) {
+      thumb = document.createElement('span');
+      thumb.className = 'seg-thumb no-anim';
+      thumb.setAttribute('aria-hidden', 'true');
+      seg.prepend(thumb);
+      animate = false; // first placement: appear in place, don't slide in from the edge
+    }
+    const active = seg.querySelector('button[aria-checked="true"]');
+    if (!active || !active.offsetWidth) return;
+    thumb.classList.toggle('no-anim', !animate);
+    thumb.style.setProperty('--x', active.offsetLeft + 'px');
+    thumb.style.setProperty('--w', active.offsetWidth + 'px');
+    seg.classList.add('has-thumb');
+    if (!animate) { void thumb.offsetWidth; thumb.classList.remove('no-anim'); }
+  }
+  function placeThumbs(animate) { placeThumb('modeSeg', animate); placeThumb('unitSeg', animate); }
 
   function syncInputs() {
     const imp = state.units === 'imperial';
@@ -323,6 +346,23 @@
       pos(thicknessUm(s)) && pos(s.rise) && pos(s.lengthMm) && isFinite(s.ambient);
   }
 
+  function markInvalid() {
+    const bad = (x) => !(isFinite(x) && x > 0);
+    const checks = {
+      current: state.mode === 'width' && bad(state.current),
+      width: state.mode === 'current' && bad(state.widthMm),
+      customCu: state.cu === 'custom' && bad(state.customUm),
+      rise: bad(state.rise),
+      ambient: !isFinite(state.ambient),
+      length: bad(state.lengthMm)
+    };
+    Object.keys(checks).forEach((id) => {
+      const input = $(id);
+      input.setAttribute('aria-invalid', String(checks[id]));
+      input.closest('.input-unit').classList.toggle('invalid', checks[id]);
+    });
+  }
+
   function render() {
     const imp = state.units === 'imperial';
     const ok = valid(state);
@@ -354,6 +394,7 @@
       card.querySelector('dd[data-k="p"]').textContent = r ? withPrefix(r.P, 'W') : '—';
     });
 
+    markInvalid();
     if (!ok) warnings.push(t('wInvalid'));
     else {
       const maxI = Math.max(results.external.I, results.internal.I);
@@ -381,7 +422,12 @@
     const label = th === 'light' ? t('themeLight') : th === 'dark' ? t('themeDark') : t('themeSystem');
     $('themeBtn').innerHTML = '<span aria-hidden="true">' + icon + '</span><span>' + label + '</span>';
   }
+  let themeTimer;
   function cycleTheme() {
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(() => root.classList.remove('theme-switching'), 350);
     const next = { system: 'light', light: 'dark', dark: 'system' }[currentTheme()];
     if (next === 'system') { delete document.documentElement.dataset.theme; store.set('tc-theme', 'system'); }
     else { document.documentElement.dataset.theme = next; store.set('tc-theme', next); }
@@ -409,6 +455,15 @@
     applyI18n();
     syncInputs();
     render();
+    placeThumbs(false);
+    window.addEventListener('resize', () => placeThumbs(false));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeThumbs(false));
+
+    // Scroll edge: show the header divider only when content is underneath it
+    const header = document.querySelector('.site-header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     document.querySelectorAll('.inputs input, .inputs select').forEach((el) => {
       el.addEventListener('input', () => {
@@ -442,6 +497,7 @@
       lang = lang === 'en' ? 'zh' : 'en';
       store.set('tc-lang', lang);
       applyI18n(); syncInputs(); render();
+      placeThumbs(false); // labels changed width; re-measure without sliding
     });
 
     $('themeBtn').addEventListener('click', cycleTheme);
@@ -451,10 +507,17 @@
       syncInputs(); render();
     });
 
+    let shareTimer;
     $('shareBtn').addEventListener('click', () => {
       writeUrl();
       const url = location.href;
-      const done = () => toast(t('copied'));
+      const btn = $('shareBtn');
+      const done = () => {
+        btn.textContent = t('copied');
+        btn.classList.add('done');
+        clearTimeout(shareTimer);
+        shareTimer = setTimeout(() => { btn.textContent = t('share'); btn.classList.remove('done'); }, 1600);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(done, () => toast(t('copyFail')));
       } else {
