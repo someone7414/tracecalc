@@ -98,7 +98,7 @@
     en: {
       title: 'PCB Trace Width Calculator (IPC-2152 & IPC-2221) | TraceCalc',
       metaDesc: 'Free PCB trace width calculator based on IPC-2152, with IPC-2221 for comparison. Get the trace width for a given current, or the maximum current for a given width, on inner and outer layers.',
-      navTrace: 'Trace width',
+      navTrace: 'Trace width', navBattery: 'Battery pack',
       h1: 'PCB Trace Width Calculator',
       lede: 'Based on IPC-2152, with the older IPC-2221 for comparison. Get the trace width you need for a given current, or the maximum current a trace can carry, for outer and inner layers.',
       modeWidth: 'Current → Width', modeCurrent: 'Width → Max current',
@@ -165,7 +165,7 @@
     zh: {
       title: 'PCB 線寬計算器（IPC-2152 與 IPC-2221）| TraceCalc',
       metaDesc: '免費 PCB 線寬計算器，依據 IPC-2152，並可與 IPC-2221 比較。可由電流計算所需線寬，或由線寬計算最大電流，同時顯示內層與外層結果。',
-      navTrace: '線寬',
+      navTrace: '線寬', navBattery: '電池組',
       h1: 'PCB 線寬計算器',
       lede: '依據 IPC-2152 標準，並可與舊版 IPC-2221 比較。輸入電流即可求出所需線寬，或輸入線寬求出可承載的最大電流，同時比較外層與內層。',
       modeWidth: '電流 → 線寬', modeCurrent: '線寬 → 最大電流',

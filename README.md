@@ -1,6 +1,6 @@
 # TraceCalc
 
-A free PCB trace width calculator in plain HTML/CSS/JS. It uses IPC-2152 by default (through the Brooks & Adam 2015 curve fit) and keeps IPC-2221 for comparison. It has no build step and no dependencies.
+Free engineering calculators in plain HTML/CSS/JS: a PCB trace width calculator and a battery pack sizing calculator. It uses IPC-2152 by default (through the Brooks & Adam 2015 curve fit) and keeps IPC-2221 for comparison. It has no build step and no dependencies.
 
 Live at https://someone7414.github.io/tracecalc/
 
@@ -25,6 +25,7 @@ The floating widget script is at the end of `index.html`, just before `</body>` 
 - `index.html`: page structure, SEO tags, ad slots (hidden), Buy Me a Coffee floating widget
 - `style.css`: light and dark theme (copper accent in `--accent`)
 - `app.js`: affiliate links (`CONFIG`), math, EN/繁中 text (`I18N`), shareable URL state
+- `battery.html` / `battery.js`: battery pack calculator (S×P from targets, or pack specs from S×P). Cell presets are in `PRESETS` at the top of `battery.js`
 
 ## Turning on ads later
 
@@ -38,4 +39,5 @@ Copy `index.html` to e.g. `impedance.html`, add a link to it in the `.tools-nav`
 
 ```
 node -e "const m=require('./app.js'); console.log(m.solveLayer({...m.DEFAULTS},'external'))"
+node -e "const b=require('./battery.js'); console.log(b.solve({...b.DEFAULTS}))"
 ```

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battery Pack Calculator: Series/Parallel, Energy &amp; Current | TraceCalc</title>
+  <meta name="description" content="Free battery pack sizing calculator. Find the series and parallel cell count for a target voltage, energy and peak power, or enter an S×P layout to get pack voltage, capacity, energy, current, voltage sag, heat, mass and runtime.">
+  <meta name="theme-color" content="#b8621b">
+  <link rel="canonical" href="https://someone7414.github.io/tracecalc/battery.html">
+  <meta property="og:title" content="Battery Pack Calculator: Series/Parallel, Energy &amp; Current | TraceCalc">
+  <meta property="og:description" content="Size a lithium battery pack: S×P layout, voltage range, energy, peak current, voltage sag, heat, mass and runtime.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem('tc-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TraceCalc Battery Pack Calculator",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Oscar Kuo" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="./" aria-label="TraceCalc home">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6l3-6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="18" r="2.2" fill="currentColor"/><circle cx="21" cy="12" r="2.2" fill="currentColor"/></svg>
+        <span>TraceCalc</span>
+      </a>
+      <nav class="tools-nav" aria-label="Tools">
+        <a href="./" data-i18n="navTrace">Trace width</a>
+        <a href="battery.html" class="active" data-i18n="navBattery">Battery pack</a>
+      </nav>
+      <div class="header-actions">
+        <button id="langBtn" class="icon-btn" type="button" aria-label="Switch language">中文</button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1 data-i18n="h1">Battery Pack Calculator</h1>
+      <p class="lede" data-i18n="lede">Find how many cells to put in series and parallel for a target voltage, energy and peak power, or check an existing S×P layout. Shows the voltage range, energy, current, voltage sag, heat, mass and runtime.</p>
+    </section>
+
+    <div class="ad-slot hidden" id="ad-top" aria-hidden="true"></div>
+
+    <section class="card calc" aria-labelledby="inputsTitle">
+      <div class="calc-top">
+        <div class="seg" role="radiogroup" aria-label="Mode" id="modeSeg">
+          <button type="button" role="radio" data-value="target" data-i18n="modeTarget">Targets → S×P</button>
+          <button type="button" role="radio" data-value="config" data-i18n="modeConfig">S×P → Pack specs</button>
+        </div>
+      </div>
+
+      <h2 id="inputsTitle" class="visually-hidden" data-i18n="inputs">Inputs</h2>
+
+      <h3 class="group-title" data-i18n="groupPack">Pack</h3>
+      <div class="inputs">
+        <label class="field" data-mode="target">
+          <span class="field-label" data-i18n="vTarget">Target voltage</span>
+          <span class="input-unit"><input id="vTarget" type="number" inputmode="decimal" min="0" step="any"><span class="unit">V</span></span>
+        </label>
+        <label class="field" data-mode="target">
+          <span class="field-label" data-i18n="vBasis">Voltage means</span>
+          <select id="vBasis">
+            <option value="nom" data-i18n="basisNom">Nominal (at least)</option>
+            <option value="max" data-i18n="basisMax">Maximum (do not exceed)</option>
+          </select>
+        </label>
+        <label class="field" data-mode="target">
+          <span class="field-label" data-i18n="eTarget">Target energy (nominal)</span>
+          <span class="input-unit"><input id="eTarget" type="number" inputmode="decimal" min="0" step="any"><span class="unit">kWh</span></span>
+        </label>
+        <label class="field hidden" data-mode="config">
+          <span class="field-label" data-i18n="sCount">Cells in series (S)</span>
+          <span class="input-unit"><input id="sCount" type="number" inputmode="numeric" min="1" step="1"><span class="unit">S</span></span>
+        </label>
+        <label class="field hidden" data-mode="config">
+          <span class="field-label" data-i18n="pCount">Cells in parallel (P)</span>
+          <span class="input-unit"><input id="pCount" type="number" inputmode="numeric" min="1" step="1"><span class="unit">P</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="pPeak">Peak load power</span>
+          <span class="input-unit"><input id="pPeak" type="number" inputmode="decimal" min="0" step="any"><span class="unit">kW</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="pAvg">Average load power</span>
+          <span class="input-unit"><input id="pAvg" type="number" inputmode="decimal" min="0" step="any"><span class="unit">kW</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="dod">Usable depth of discharge</span>
+          <span class="input-unit"><input id="dod" type="number" inputmode="decimal" min="0" max="100" step="any"><span class="unit">%</span></span>
+        </label>
+      </div>
+
+      <h3 class="group-title" data-i18n="groupCell">Cell</h3>
+      <div class="inputs">
+        <label class="field field-wide">
+          <span class="field-label" data-i18n="preset">Cell preset</span>
+          <select id="preset"></select>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="vNom">Nominal voltage</span>
+          <span class="input-unit"><input id="vNom" class="cell-in" type="number" inputmode="decimal" min="0" step="any"><span class="unit">V</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="vMax">Maximum (full) voltage</span>
+          <span class="input-unit"><input id="vMax" class="cell-in" type="number" inputmode="decimal" min="0" step="any"><span class="unit">V</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="vMin">Cutoff voltage</span>
+          <span class="input-unit"><input id="vMin" class="cell-in" type="number" inputmode="decimal" min="0" step="any"><span class="unit">V</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="ah">Capacity</span>
+          <span class="input-unit"><input id="ah" class="cell-in" type="number" inputmode="decimal" min="0" step="any"><span class="unit">Ah</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="iCont">Max continuous discharge</span>
+          <span class="input-unit"><input id="iCont" class="cell-in" type="number" inputmode="decimal" min="0" step="any"><span class="unit">A</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="ir">Internal resistance (DC)</span>
+          <span class="input-unit"><input id="ir" class="cell-in" type="number" inputmode="decimal" min="0" step="any"><span class="unit">mΩ</span></span>
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="mass">Cell mass</span>
+          <span class="input-unit"><input id="mass" class="cell-in" type="number" inputmode="decimal" min="0" step="any"><span class="unit">g</span></span>
+        </label>
+      </div>
+      <p class="field-note" data-i18n="presetNote">Presets are typical values for that cell class. Replace them with your cell's datasheet.</p>
+
+      <h2 class="results-title" data-i18n="results">Results</h2>
+      <div class="results">
+        <article class="result">
+          <header>
+            <h3 data-i18n="cardConfig">Configuration</h3>
+            <span class="tag" id="tagCells">—</span>
+          </header>
+          <p class="primary"><span class="primary-label" data-i18n="layout">Layout</span><span class="primary-value" id="resLayout">—</span></p>
+          <p class="limit-note" id="limitNote"></p>
+          <dl>
+            <div><dt data-i18n="rVnom">Nominal voltage</dt><dd id="rVnom">—</dd></div>
+            <div><dt data-i18n="rVrange">Voltage range</dt><dd id="rVrange">—</dd></div>
+            <div><dt data-i18n="rAh">Capacity</dt><dd id="rAh">—</dd></div>
+            <div><dt data-i18n="rE">Energy (nominal)</dt><dd id="rE">—</dd></div>
+            <div><dt data-i18n="rEuse">Usable energy</dt><dd id="rEuse">—</dd></div>
+            <div><dt data-i18n="rMass">Cell mass</dt><dd id="rMass">—</dd></div>
+          </dl>
+        </article>
+        <article class="result">
+          <header>
+            <h3 data-i18n="cardLoad">At peak load</h3>
+            <span class="tag" id="tagC">—</span>
+          </header>
+          <p class="primary"><span class="primary-label" data-i18n="iPeak">Peak current (at cutoff voltage)</span><span class="primary-value" id="resIpeak">—</span></p>
+          <div class="meter" id="meter" aria-hidden="true"><span></span></div>
+          <dl>
+            <div><dt data-i18n="rIcont">Max continuous current</dt><dd id="rIcont">—</dd></div>
+            <div><dt data-i18n="rPcont">Max continuous power</dt><dd id="rPcont">—</dd></div>
+            <div><dt data-i18n="rR">Pack resistance (cells)</dt><dd id="rR">—</dd></div>
+            <div><dt data-i18n="rSag">Voltage sag at peak</dt><dd id="rSag">—</dd></div>
+            <div><dt data-i18n="rHeat">Heat in cells at peak</dt><dd id="rHeat">—</dd></div>
+            <div><dt data-i18n="rRun">Runtime at average power</dt><dd id="rRun">—</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <figure class="pack-fig">
+        <svg id="packSvg" class="pack-svg" viewBox="0 0 860 200" role="img" aria-labelledby="packCap"></svg>
+        <figcaption id="packCap" class="xsec-note"></figcaption>
+      </figure>
+
+      <ul class="warnings" id="warnings" aria-live="polite"></ul>
+
+      <div class="calc-actions">
+        <button type="button" id="shareBtn" class="btn" data-i18n="share">Copy shareable link</button>
+        <button type="button" id="resetBtn" class="btn btn-ghost" data-i18n="reset">Reset</button>
+        <span class="toast" id="toast" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card explain" id="explain" data-i18n-html="explainHtml"></section>
+
+    <div class="ad-slot hidden" id="ad-bottom" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span data-i18n-html="footer"></span>
+      <span class="footer-links">
+        <a href="https://github.com/someone7414" rel="author">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="battery.js"></script>
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="oscarkuo" data-description="Support me on Buy me a coffee!" data-message="" data-color="#B05A17" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+</body>
+</html>
